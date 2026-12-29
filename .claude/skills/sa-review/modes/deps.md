@@ -2,7 +2,7 @@
 
 The tools find the facts: which versions are vulnerable, outdated or out of support. You add what they cannot: where this project uses the library, and what the upgrade costs here.
 
-**Scope.** Every npm and Maven project in the repository, as it is on disk now. This is not a review of the diff, so run it even when the branch has no changes. You still need BASE (SKILL.md, section 3) for the project rules, and to mark what the branch itself added or changed in a `package.json` or `pom.xml` as `(new in this branch)`.
+**Scope.** Every npm and Maven project in the repository, as it is on disk now. This is not a review of the diff, so run it even when the branch has no changes. Section 3 of SKILL.md still applies for the project rules, and for BASE, which you need to mark what the branch itself added or changed in a `package.json` or `pom.xml` as `(new in this branch)`.
 
 ## 1. Rules for the tools
 

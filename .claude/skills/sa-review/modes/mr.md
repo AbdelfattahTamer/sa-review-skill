@@ -17,7 +17,7 @@ git fetch <remote> refs/merge-requests/<iid>/head
 git fetch <remote> <target_branch>
 ```
 
-Take `<base_sha>` and `<head_sha>` from `diff_refs`, and check that both exist locally with `git cat-file -t <sha>`. Wherever SKILL.md or another mode file says BASE or HEAD, use these two, also for the project rules. If the MR is merged or closed, tell the senior and ask whether to go on.
+Take `<base_sha>` and `<head_sha>` from `diff_refs`, and check that both exist locally with `git cat-file -t <sha>`. Wherever SKILL.md or another mode file says BASE or HEAD, use these two. The project rules come from the target branch: `git show "$(git rev-parse <remote>/<target_branch>):.claude/sa-review.md"`. If the MR is merged or closed, tell the senior and ask whether to go on.
 
 **Read code from `<head_sha>`, not from the working tree.** The senior's folder is on another branch, so opening or searching files on disk shows different code. Use:
 

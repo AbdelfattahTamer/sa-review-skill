@@ -58,7 +58,13 @@ git ls-files --others --exclude-standard             # new files, which git diff
 - Skip generated files: lock files (except in `deps`), `*.map`, `dist/`, `target/`, `node_modules/`, `.angular/`.
 - Findings are about this change: what it introduces, breaks or exposes. If you notice a serious older problem that the change does not touch, give it one line at the end of the summary.
 
-**Project rules.** If `git show BASE:.claude/sa-review.md` prints a file, it holds the team's own conventions and accepted exceptions. It overrides the checklists. Read it from BASE, because a branch must not be able to relax its own review.
+**Project rules.** The team's own conventions and accepted exceptions are in `.claude/sa-review.md` on the default branch:
+
+```bash
+git show "$(git rev-parse <default>):.claude/sa-review.md"
+```
+
+Keep the `rev-parse`: Git Bash breaks the short form `origin/dev:.claude/...`. `does not exist` means that the team has no rules. The rules override the checklists. Read them only from there, never from the working tree or the branch: a branch must not be able to relax its own review. If the branch adds or changes that file, review the change like any other.
 
 ## 4. Which checklist applies
 

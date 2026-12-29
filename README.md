@@ -50,15 +50,15 @@ To update, run `git pull` in `sa-review-skill` and repeat the copy. To share it 
 | `mr` | `glab` signed in to your GitLab (`glab auth login --hostname <your GitLab host>`), and a local clone of the project |
 | `deps` | `npm` for frontend projects. Java 11 or later and Maven 3.8.1 or later, or the project's `mvnw`, for backend projects. Gradle is not covered. |
 
-The skill uses your own sign-ins and asks for permission in the normal way. It never asks for a token in the chat.
+The skill uses your own sign-ins and never asks for a token in the chat. Its commands follow the permission mode of your Claude Code session. If you want to approve each one, for example before `mr` posts comments, press Shift+Tab until the status bar shows `manual mode on`.
 
-If you do not have the `azure-devops` server yet, use an Azure DevOps token with only the **Work Items (Read)** scope. Keep it in your user environment and out of any file in a repository. This registers [@tiberriver256/mcp-server-azure-devops](https://www.npmjs.com/package/@tiberriver256/mcp-server-azure-devops), which reads the token from `AZURE_DEVOPS_PAT`:
+If you do not have the `azure-devops` server yet, use an Azure DevOps token with only the **Work Items (Read)** scope. Keep it in the user environment variable `AZURE_DEVOPS_PAT` and out of any file in a repository, then open a new terminal and start Claude Code from there. This registers [@tiberriver256/mcp-server-azure-devops](https://www.npmjs.com/package/@tiberriver256/mcp-server-azure-devops), which reads that variable and needs Node.js 24 or later:
 
 ```bash
 claude mcp add azure-devops --scope user --transport stdio --env "AZURE_DEVOPS_ORG_URL=https://<server>/<collection>" --env "AZURE_DEVOPS_AUTH_METHOD=pat" --env "AZURE_DEVOPS_DEFAULT_PROJECT=<project>" -- npx -y @tiberriver256/mcp-server-azure-devops
 ```
 
-On Windows, put `cmd /c` before `npx`.
+On Windows, run it in PowerShell, not in Git Bash, and write `'--' cmd /c npx` in place of `-- npx`. Keep the quotes: PowerShell can drop a bare `--`.
 
 ### Vulnerability scan for Java
 
